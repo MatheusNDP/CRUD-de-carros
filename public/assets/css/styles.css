@@ -1,0 +1,271 @@
+/* ============================
+   Tema e variáveis globais
+   ============================ */
+:root{
+  /* Cores base (tema escuro) */
+  --bg: #0f172a;        /* fundo geral (slate-900) */
+  --panel: #111827;     /* painel/detalhes (gray-900) */
+  --muted: #94a3b8;     /* textos secundários (slate-400) */
+  --text: #e5e7eb;      /* texto principal (gray-200) */
+
+  /* Paleta de ação */
+  --primary: #3b82f6;   /* azul principal */
+  --primary-600: #2563eb;
+  --success: #22c55e;   /* sucesso */
+  --danger: #ef4444;    /* erro/perigo */
+  --warning: #f59e0b;   /* atenção/alerta */
+
+  /* Borda/sombras/formas */
+  --border: #1f2937;    /* cor de borda */
+  --card: #0b1220;      /* fundo de cartões */
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;       /* raio padrão de bordas */
+}
+
+
+
+/* ============================
+   Reset e base tipográfica
+   ============================ */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font: 400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+
+  /* Fundo com gradientes suaves + cor sólida */
+  background: radial-gradient(1200px 800px at 10% -20%, #1b2a4b 0%, transparent 60%),
+             radial-gradient(900px 600px at 100% 0%, #132033 0%, transparent 50%),
+             var(--bg);
+}
+
+
+
+/* ============================
+   Layout principal e Navbar
+   ============================ */
+.app{
+  max-width: 1050px;           /* largura máxima do conteúdo */
+  margin: 48px auto;            /* centraliza com margem superior */
+  padding: 0 24px;              /* respiro lateral */
+}
+
+/* Barra superior (navegação) */
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(180deg, #0d1426 0%, #0b1220 100%); /* leve degradê */
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  position: sticky; top: 18px;  /* fixa no topo ao rolar */
+}
+
+.nav .brand{font-weight:700; letter-spacing:.3px}
+
+/* Links da navbar e botões em estilo "link" */
+.nav a, .nav button.link{
+  color:var(--text); text-decoration:none; opacity:.85;
+  padding:8px 12px; border-radius:10px; transition: all .15s;
+  border:1px solid transparent; background:none; cursor:pointer;
+}
+.nav a:hover, .nav button.link:hover{opacity:1; border-color:var(--border)}
+
+.nav .right{display:flex; gap:8px; align-items:center}
+
+/* Selo/etiqueta com estado (ex.: usuário logado) */
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 6px 10px; border-radius: 999px;
+  background: #0a1220; border:1px solid var(--border); color: var(--muted); font-size:13px;
+}
+
+
+
+/* ============================
+   Cartões / painéis
+   ============================ */
+.card{
+  background: linear-gradient(180deg, #0d1426 0%, #0b1220 100%);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-top: 18px;
+}
+.card h1,.card h2{margin:0 0 14px}
+.card h1{font-size: 28px}
+.card h2{font-size: 20px; color:#cbd5e1}
+
+
+
+/* ============================
+   Formulários
+   ============================ */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr; /* duas colunas por padrão */
+  gap:14px;
+}
+
+/* Campo que ocupa a linha inteira */
+.form-grid .full{grid-column:1 / -1}
+
+label{
+  display:block; font-weight:600; margin-bottom:6px; color:#cbd5e1
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#0a0f1c;
+  color:var(--text);
+  outline:none; transition:.15s;
+}
+
+/* Destaque ao focar */
+input:focus{
+  border-color:#203355;
+  box-shadow:0 0 0 3px rgba(59,130,246,.25);
+}
+
+.actions{display:flex; gap:10px; margin-top:12px}
+
+
+
+/* ============================
+   Botões
+   ============================ */
+.btn{
+  appearance:none; border:1px solid transparent; cursor:pointer; font-weight:600;
+  padding:10px 14px; border-radius:12px;
+  transition:transform .05s ease, background .2s;
+  user-select:none;
+}
+.btn:active{transform:translateY(1px)} /* clique com leve “press” */
+
+.btn-primary{
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+  color:white;
+}
+.btn-outline{
+  background:none; border-color:var(--border); color:var(--text);
+}
+.btn-danger{
+  background: linear-gradient(180deg, #f87171, #ef4444);
+  color:white;
+}
+.btn-warning{
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  color:#0b1220;
+}
+.btn-success{
+  background: linear-gradient(180deg, #34d399, #10b981);
+  color:#0b1220;
+}
+
+
+
+/* ============================
+   Tabelas
+   ============================ */
+.table-wrap{
+  overflow:auto;                /* permite rolar em telas pequenas */
+  border-radius:12px;
+  border:1px solid var(--border);
+  margin-top:14px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;              /* evita quebrar muito em telas estreitas */
+  background:#0a0f1c;
+}
+
+th,td{
+  padding:14px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+
+/* Cabeçalho da tabela fica “grudado” ao rolar (experiência melhor) */
+th{
+  position:sticky; top:0;
+  background:#0e1629; color:#cbd5e1; font-weight:700;
+}
+
+/* Destaque de linha ao passar o mouse */
+tr:hover td{background:#0c1324}
+
+
+
+/* ============================
+   Utilitários (classes rápidas)
+   ============================ */
+.muted{color:var(--muted)}
+.mt-2{margin-top:8px}
+.mt-3{margin-top:12px}
+.mt-4{margin-top:16px}
+.flex{display:flex; gap:10px; align-items:center}
+.right{margin-left:auto}        /* empurra para a direita dentro de .flex */
+.center{text-align:center}
+
+
+
+/* =========================================
+   Botões (links estilizados como botão)
+   — Remove qualquer sublinhado sem afetar o resto
+   ========================================= */
+a.btn,
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:focus,
+a.btn:active,
+a.btn-outline,
+a.btn-outline:link,
+a.btn-outline:visited,
+a.btn-outline:hover,
+a.btn-outline:focus,
+a.btn-outline:active,
+a.btn-primary,
+a.btn-primary:link,
+a.btn-primary:visited,
+a.btn-primary:hover,
+a.btn-primary:focus,
+a.btn-primary:active,
+a.btn-danger,
+a.btn-danger:link,
+a.btn-danger:visited,
+a.btn-danger:hover,
+a.btn-danger:focus,
+a.btn-danger:active,
+a.btn-warning,
+a.btn-warning:link,
+a.btn-warning:visited,
+a.btn-warning:hover,
+a.btn-warning:focus,
+a.btn-warning:active,
+a.btn-success,
+a.btn-success:link,
+a.btn-success:visited,
+a.btn-success:hover,
+a.btn-success:focus,
+a.btn-success:active {
+  text-decoration: none; /* remove underline/overline/line-through */
+}
+
+/* Mantém acessibilidade no foco sem sublinhado */
+a.btn:focus,
+.btn:focus {
+  outline: 2px solid rgba(59,130,246,.5);
+  outline-offset: 2px;
+}
