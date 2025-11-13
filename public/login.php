@@ -44,13 +44,6 @@ require __DIR__ . '/partials/header.php';
 <div class="card">
   <h1>Entrar</h1>
 
-  <!-- aviso de cadastro OK -->
-  <?php if (isset($_GET['ok'])): ?>
-    <div class="mt-2" style="background:#0c1a12;border:1px solid #164e3f;color:#86efac;padding:10px 12px;border-radius:10px;">
-      Cadastro realizado! Faça login.
-    </div>
-  <?php endif; ?>
-
   <!-- flash geral -->
   <?php if (!empty($_SESSION['flash'])): ?>
     <div class="mt-2" style="background:#0c1a12;border:1px solid #164e3f;color:#86efac;padding:10px 12px;border-radius:10px;">

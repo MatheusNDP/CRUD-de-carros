@@ -85,7 +85,7 @@ require __DIR__ . '/partials/header.php';
               <!-- link de edição -->
               <a class="btn btn-outline" href="/carro_edit.php?id=<?= $c['id'] ?>">Editar</a>
               <!-- exclusão com confirmação -->
-              <form action="/carro_delete.php" method="post" onsubmit="return confirm('Excluir este carro?');">
+              <form action="/carro_delete.php" method="post" class="js-delete" data-msg="Esta ação não pode ser desfeita.">
                 <input type="hidden" name="id" value="<?= $c['id'] ?>">
                 <button class="btn btn-danger" type="submit">Excluir</button>
               </form>
